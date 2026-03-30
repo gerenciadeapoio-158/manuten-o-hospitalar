@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 
 public record ChamadoRequest(
         @NotNull Long qrCodeId,
-        Long tipoManutencaoId,
+        @NotNull Long tipoManutencaoId,
         @NotBlank String descricao,
         @NotNull Urgencia urgencia,
         String fotoUrl,

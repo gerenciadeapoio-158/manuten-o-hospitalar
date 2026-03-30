@@ -38,6 +38,10 @@ public class ChamadoServiceImpl implements ChamadoService {
         QrCode qr = qrCodeRepository.findById(request.qrCodeId())
                 .orElseThrow(() -> new NotFoundException("QR code não encontrado"));
 
+        if (request.tipoManutencaoId() == null) {
+            throw new IllegalArgumentException("tipoManutencaoId é obrigatório");
+        }
+
         TipoManutencao tipo = tipoManutencaoRepository.findById(request.tipoManutencaoId())
                 .orElseThrow(() -> new NotFoundException("Tipo de manutenção não encontrado"));
 
