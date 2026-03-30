@@ -1,0 +1,27 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/manutencao_hospitalar
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+  jackson:
+    time-zone: America/Sao_Paulo
+
+logging:
+  level:
+    root: INFO
+    com.hospital.manutencao: DEBUG
+
+app:
+  jwt:
+    secret: troca-essa-chave-super-segura-com-no-minimo-32-bytes-123456
+    expiration-minutes: 480
